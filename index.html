@@ -525,5 +525,28 @@ render();
   if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
 })();
 </script>
+
+<script data-goatcounter="https://letsgobucuresti.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+/* Statistici: numără acțiuni (nu persoane). Niciun cookie, nimic personal. */
+(()=>{
+  const slug = s => String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70);
+  const ev = (path, title) => { try { const gc = window.goatcounter; if (gc && gc.count) gc.count({path, title: title||path, event: true}); } catch(e) {} };
+  const name = el => { const a = el.closest("article"); const t = a && a.querySelector(".title"); return t ? t.textContent : ""; };
+  document.addEventListener("click", e => {
+    const t = e.target.closest("a,button,[data-d]"); if (!t) return;
+    if (t.matches(".cta")) { const n = name(t); ev("rezervare/" + slug(n), "Rezervare: " + n); return; }
+    if (t.matches(".go")) { const n = name(t); if (t.getAttribute("aria-pressed") !== "true") ev("merg/" + slug(n), "Merg: " + n); return; }
+    if (t.id === "b-cal") return ev("functie/calendar", "Calendar deschis");
+    if (t.id === "b-my") return ev("functie/lista-mea", "Lista mea deschisă");
+    if (t.id === "t-free") return ev("functie/doar-gratuite", "Filtru Doar gratuite");
+    if (t.id === "p-share") return ev("functie/trimite", "Trimite unui prieten");
+    if (t.id === "p-inst") return ev("functie/instaleaza", "Instalează aplicația");
+    if (t.matches("[data-d]")) return ev("functie/alege-zi", "Zi aleasă");
+  }, true);
+  document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("details") && e.target.open) { const n = name(e.target); ev("detalii/" + slug(n), "Detalii: " + n); } }, true);
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) ev("functie/deschis-din-aplicatie", "Deschis din aplicația instalată");
+})();
+</script>
 </body>
 </html>
