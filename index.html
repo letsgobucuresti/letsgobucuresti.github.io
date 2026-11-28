@@ -41,6 +41,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--party);outline-offset:2px;border-radius:8px}
 .mono{font-family:var(--mono)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* bara de sus: sticlă + filtrele */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 80%,transparent)}
@@ -57,8 +58,25 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:420px){.cal-t{display:none}#b-cal{width:38px;padding:0}}
 .lang{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;height:30px;padding:0 9px;border:1px solid var(--line);background:transparent;border-radius:var(--r-pill);cursor:pointer;color:var(--muted)}
 .lang b{color:var(--ink);font-weight:600}
-.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:4px 10px;scroll-snap-type:x proximity}
-.filters::-webkit-scrollbar{display:none}
+.filters{display:flex;gap:8px;align-items:center;padding-block:4px 10px}
+/* rotița: o bandă care simulează o rotiță 3D (ca rotița mouse-ului văzută din lateral); opțiunea din mijloc e cea aleasă */
+.wheel{position:relative;flex:1;min-width:0;height:42px;border-radius:12px;overflow:hidden;border:1px solid var(--line-strong);perspective:360px;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 38%,transparent 62%,rgba(0,0,0,.28)),repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 7px),var(--surface)}
+.wtrack{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - 52px);transform-style:preserve-3d;overscroll-behavior-x:contain;outline:none}
+.wtrack::-webkit-scrollbar{display:none}
+.wi{flex:none;width:104px;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;border:0;background:transparent;cursor:pointer;
+  font-family:var(--accent);font-weight:800;font-size:15px;letter-spacing:-.02em;text-transform:lowercase;white-space:nowrap;color:var(--muted);
+  transform:rotateY(var(--a,0deg)) scale(var(--s,1));opacity:var(--o,1);will-change:transform,opacity}
+.wi span{display:inline-block}
+.wi[aria-selected="true"] span{background:var(--g,var(--grad-brand));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--acc,var(--party)) 45%,transparent))}
+.wshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 40%,transparent) 22%,transparent 38%,transparent 62%,color-mix(in srgb,var(--bg) 40%,transparent) 78%,var(--bg) 100%);opacity:.92}
+.wshade::before,.wshade::after{content:"";position:absolute;left:50%;width:2px;height:6px;margin-left:-1px;border-radius:1px;background:var(--ink);opacity:.7}
+.wshade::before{top:0}.wshade::after{bottom:0}
+.wtrack:focus-visible+.wshade{box-shadow:inset 0 0 0 2px var(--party);border-radius:12px}
+.tbtn{flex:none;position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);display:grid;place-items:center;cursor:pointer;font-family:var(--mono);font-size:12px;font-weight:600}
+.tbtn svg{width:17px;height:17px}
+.tbtn[aria-pressed="true"]{background:var(--grad-teatru);color:#fff;border-color:transparent}
+.tbtn .badge{position:absolute;top:-6px;right:-6px}
 .fchip{flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:var(--r-pill);border:1px solid var(--line);background:color-mix(in srgb,var(--surface-solid) 40%,transparent);font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;color:var(--soft-ink);transition:background var(--dur) var(--ease),color var(--dur),border-color var(--dur)}
 .fchip i{width:8px;height:8px;border-radius:50%;background:var(--g);flex:none}
 .fchip[aria-pressed="true"]{background:var(--g);color:var(--on-grad);border-color:transparent;text-shadow:0 1px 1px rgba(0,0,0,.18)}
@@ -73,7 +91,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pricebar input[type=range]{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--free) 0%,var(--teatru) 50%,var(--queer) 100%);outline-offset:6px}
 .pricebar input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--surface-solid);border:2px solid var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.35);cursor:pointer}
 .pricebar input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--surface-solid);border:2px solid var(--ink);cursor:pointer}
-.pricebar output{min-width:84px;text-align:right;font-weight:600;color:var(--ink)}
+.pricebar .fchip{height:28px}
+.pricebar output{min-width:76px;text-align:right;font-weight:600;color:var(--ink)}
 .fchip.price{--g:var(--grad-teatru)}
 .fsep{flex:none;width:1px;background:var(--line);margin:4px 2px}
 .badge{min-width:18px;height:18px;border-radius:9px;background:var(--grad-queer);color:#fff;font-size:10.5px;font-weight:700;display:inline-grid;place-items:center;padding:0 5px;font-family:var(--body)}
@@ -242,7 +261,7 @@ footer{color:var(--muted);font-family:var(--mono);font-size:10.5px;letter-spacin
       </button>
     </div>
     <nav class="filters" id="filters" aria-label="Filtre"></nav>
-    <div class="pricebar" id="pricebar" hidden><label for="pmax" data-t="maxPrice">Preț maxim</label><input type="range" id="pmax" min="0" step="5"><output id="pmax-o" for="pmax"></output></div>
+    <div class="pricebar" id="pricebar" hidden><button class="fchip free" type="button" id="t-free" aria-pressed="false"><i></i><span data-t="free">Gratuit</span></button><label class="vh" for="pmax" data-t="maxPrice">Preț maxim</label><input type="range" id="pmax" min="0" step="5"><output id="pmax-o" for="pmax"></output></div>
   </div>
 </header>
 
@@ -370,7 +389,7 @@ let merg = {}, st = {free:false, cats:[], max:null, pOpen:false};
 try { merg = JSON.parse(localStorage.getItem("lgb-merg")||"{}"); } catch(e) {}
 try { st.free = JSON.parse(localStorage.getItem("lgb-free")||"false"); } catch(e) {}
 try { const m = JSON.parse(localStorage.getItem("lgb-max")||"null"); if (typeof m === "number") st.max = m; } catch(e) {}
-try { const c = JSON.parse(localStorage.getItem("lgb-cats")||"[]"); if (Array.isArray(c)) st.cats = c.filter(x=>ORDER.includes(x)); } catch(e) {}
+try { const c = JSON.parse(localStorage.getItem("lgb-cats")||"[]"); if (Array.isArray(c)) st.cats = c.filter(x=>ORDER.includes(x)).slice(0,1); } catch(e) {}
 const save = () => { try { localStorage.setItem("lgb-merg",JSON.stringify(merg)); localStorage.setItem("lgb-free",JSON.stringify(st.free)); localStorage.setItem("lgb-cats",JSON.stringify(st.cats)); localStorage.setItem("lgb-lang",lang); localStorage.setItem("lgb-max",JSON.stringify(st.max)); } catch(e) {} };
 
 const ALL = DATA.evenimente;
@@ -481,17 +500,48 @@ function rubsOn(day){
 }
 const byTime = (a,b) => (start(a)||"99").localeCompare(start(b)||"99") || (Number(a.pret_lei)-Number(b.pret_lei));
 
+const WOPTS = ["", ...ORDER];
+const EURO = '<span style="font-family:var(--hand);font-size:19px;font-weight:700;line-height:1">lei</span>';
 function renderFilters(){
-  const T = L(), allOn = !st.cats.length;
-  let h = `<button class="fchip all" type="button" data-cat="" aria-pressed="${allOn}">${T.all}</button>`;
-  h += ORDER.map(r => `<button class="fchip" type="button" data-cat="${r}" style="--g:var(${RGRAD[r]})" aria-pressed="${st.cats.includes(r)}"><i></i>${T.rname[r]}</button>`).join("");
-  h += `<span class="fsep" aria-hidden="true"></span><button class="fchip free" type="button" id="t-free" aria-pressed="${st.free}"><i></i>${T.free}</button>`;
-  h += `<button class="fchip price" type="button" id="b-price" aria-expanded="${st.pOpen}" aria-controls="pricebar" aria-pressed="${st.max!=null}"><i></i>${T.priceChip(st.max)}</button>`;
-  h += `<button class="fchip" type="button" id="b-my" aria-haspopup="dialog" style="--g:var(--grad-queer)">${HEART}${T.myList} <span class="badge" id="mycount" hidden></span></button>`;
-  const f = document.getElementById("filters"); const sx = f.scrollLeft; f.innerHTML = h; f.scrollLeft = sx; f.setAttribute("aria-label",T.filters);
+  const T = L(), f = document.getElementById("filters");
+  if (!f.dataset.built || f.dataset.lang !== lang) buildWheel();
+  const tp = document.getElementById("b-price"); tp.setAttribute("aria-pressed", st.max!=null || st.free); tp.setAttribute("aria-expanded", st.pOpen); tp.setAttribute("aria-label", T.maxPrice);
+  document.getElementById("b-my").setAttribute("aria-label", T.myList);
+  document.getElementById("t-free").setAttribute("aria-pressed", st.free);
   const pb = document.getElementById("pricebar"), r = document.getElementById("pmax"); pb.hidden = !st.pOpen; r.max = PMAX; r.value = st.max==null ? PMAX : st.max;
   document.getElementById("pmax-o").textContent = st.max==null ? T.anyPrice : st.max===0 ? T.onlyFree : T.upTo(st.max);
 }
+let wIdx = 0, wTimer = 0, wRaf = 0;
+function buildWheel(){
+  const T = L(), f = document.getElementById("filters");
+  wIdx = Math.max(0, WOPTS.indexOf(st.cats[0] || ""));
+  f.innerHTML = `<div class="wheel"><div class="wtrack" id="wtrack" role="listbox" tabindex="0" aria-label="${T.filters}">${WOPTS.map((v,i)=>
+    `<button class="wi" type="button" role="option" data-wi="${i}" ${v?`data-r="${v}"`:""} aria-selected="${i===wIdx}"><span>${v?T.rname[v]:T.all}</span></button>`).join("")}</div><div class="wshade" aria-hidden="true"></div></div>
+    <button class="tbtn" type="button" id="b-price" aria-controls="pricebar">${EURO}</button>
+    <button class="tbtn" type="button" id="b-my" aria-haspopup="dialog">${HEART}<span class="badge" id="mycount" hidden></span></button>`;
+  f.dataset.built = 1; f.dataset.lang = lang;
+  const tk = document.getElementById("wtrack");
+  requestAnimationFrame(() => { tk.scrollLeft = wIdx * 104; wheelLook(); });
+  tk.addEventListener("scroll", () => { cancelAnimationFrame(wRaf); wRaf = requestAnimationFrame(wheelLook); clearTimeout(wTimer); wTimer = setTimeout(wheelSettle, 140); }, {passive:true});
+  tk.addEventListener("keydown", e => { if (e.key==="ArrowRight"||e.key==="ArrowLeft") { e.preventDefault(); const i = Math.min(WOPTS.length-1, Math.max(0, wIdx + (e.key==="ArrowRight"?1:-1))); tk.scrollTo({left:i*104, behavior:"smooth"}); } });
+  renderMyCount();
+}
+function wheelLook(){
+  const tk = document.getElementById("wtrack"); if (!tk) return;
+  const pos = tk.scrollLeft / 104;
+  tk.querySelectorAll(".wi").forEach((el,i) => { const d = i - pos, a = Math.max(-78, Math.min(78, d * 42));
+    el.style.setProperty("--a", (-a) + "deg"); el.style.setProperty("--o", Math.max(.12, 1 - Math.abs(d) * .48).toFixed(3)); el.style.setProperty("--s", (1 - Math.min(.22, Math.abs(d) * .1)).toFixed(3)); });
+}
+function wheelSettle(){
+  const tk = document.getElementById("wtrack"); if (!tk) return;
+  const i = Math.min(WOPTS.length-1, Math.max(0, Math.round(tk.scrollLeft / 104)));
+  if (i === wIdx) return;
+  const dir = i > wIdx ? 1 : -1; wIdx = i;
+  tk.querySelectorAll(".wi").forEach((el,k) => el.setAttribute("aria-selected", k===i));
+  st.cats = WOPTS[i] ? [WOPTS[i]] : []; save();
+  renderHero(); renderStrip(); renderDay(); const el = document.getElementById("day"); el.classList.remove("in-r","in-l"); void el.offsetWidth; el.classList.add(dir>0?"in-r":"in-l");
+}
+function wheelTo(v){ const tk = document.getElementById("wtrack"); if (tk) tk.scrollTo({left: Math.max(0, WOPTS.indexOf(v)) * 104, behavior:"smooth"}); }
 let animNum = true;
 function renderHero(){
   const T = L(), d = P(sel), {dated, runs} = dayEvents(sel);
@@ -608,7 +658,8 @@ document.addEventListener("click", ev => {
   if (ev.target.closest("#t-free")) { st.free = !st.free; save(); render(); return; }
   if (ev.target.closest("#b-price")) { st.pOpen = !st.pOpen; renderFilters(); return; }
   const f = ev.target.closest("[data-cat]");
-  if (f) { const r = f.dataset.cat; if (!r) st.cats = []; else st.cats = st.cats.includes(r) ? st.cats.filter(x=>x!==r) : [...st.cats, r]; if (st.cats.length===ORDER.length) st.cats = []; save(); render(); return; }
+  if (f) { wheelTo(f.dataset.cat || ""); return; }
+  const wi = ev.target.closest("[data-wi]"); if (wi) { document.getElementById("wtrack").scrollTo({left: Number(wi.dataset.wi) * 104, behavior:"smooth"}); return; }
   const m = ev.target.closest("[data-more]");
   if (m) { const tk = m.closest(".track"), lf = tk.querySelector(".leaf"); if (lf) tk.scrollTo({left: lf.offsetLeft - parseFloat(getComputedStyle(lf).left || 0), behavior:"smooth"}); return; }
   const bk = ev.target.closest("[data-back]");
@@ -624,7 +675,7 @@ document.addEventListener("click", ev => {
 
 document.getElementById("pmax").addEventListener("input", e => { const v = Number(e.target.value); st.max = v >= PMAX ? null : v; save(); renderHero(); renderStrip(); renderDay(); const T = L();
   document.getElementById("pmax-o").textContent = st.max==null ? T.anyPrice : st.max===0 ? T.onlyFree : T.upTo(st.max);
-  const c = document.getElementById("b-price"); c.lastChild.textContent = T.priceChip(st.max); c.setAttribute("aria-pressed", st.max!=null); });
+  document.getElementById("b-price").setAttribute("aria-pressed", st.max!=null || st.free); });
 applyStatic();
 render();
 </script>
