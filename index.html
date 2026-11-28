@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Teatru independent, cultură gratuită, petreceri și evenimente queer în București, în următoarele două săptămâni.">
+<meta name="theme-color" content="#EFEDF4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0E14" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Let's go Buc">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Let's go București!">
+<meta property="og:description" content="Teatru independent, cultură gratuită, petreceri și evenimente queer în București, în următoarele două săptămâni.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/og.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Let's go București!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Afișierul de buzunar: o zi pe ecran, rubricile în ordine fixă, fiecare eveniment ca un mic afiș cu motivul rubricii */
+:root{
+  --bg:#EFEDF4; --surface:#FFFFFF; --ink:#15131D; --muted:#686479; --line:#DDDAE6; --soft-ink:#3A3648;
+  --teatru:#E8452C; --teatru-soft:#FFE4DD; --teatru-deep:#7A1C0E;
+  --cultural:#0E8A55; --cultural-soft:#D9F2E5; --cultural-deep:#04452A;
+  --party:#5A3CEB; --party-soft:#E8E3FF; --party-deep:#22126F;
+  --queer:#C4237D; --queer-soft:#FFE0F0; --queer-deep:#5E0838;
+  --free:#FFDA2E; --free-ink:#231D00;
+  --sel:#15131D; --sel-ink:#FFFFFF;
+  --shadow:0 1px 1px rgba(21,19,29,.04),0 8px 24px -8px rgba(21,19,29,.14);
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F0E14; --surface:#1A1822; --ink:#F4F2FA; --muted:#A29EB4; --line:#2A2735; --soft-ink:#D6D2E2;
+  --teatru:#FF6E55; --teatru-soft:#361A15; --teatru-deep:#FFB6A8;
+  --cultural:#36C98A; --cultural-soft:#10301F; --cultural-deep:#9BEBC6;
+  --party:#957FFF; --party-soft:#221C40; --party-deep:#CFC5FF;
+  --queer:#FF63B4; --queer-soft:#3A1430; --queer-deep:#FFB8DC;
+  --sel:#F4F2FA; --sel-ink:#0F0E14;
+  --shadow:0 1px 0 rgba(255,255,255,.03),0 10px 24px -10px rgba(0,0,0,.7); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0F0E14; --surface:#1A1822; --ink:#F4F2FA; --muted:#A29EB4; --line:#2A2735; --soft-ink:#D6D2E2;
+  --teatru:#FF6E55; --teatru-soft:#361A15; --teatru-deep:#FFB6A8;
+  --cultural:#36C98A; --cultural-soft:#10301F; --cultural-deep:#9BEBC6;
+  --party:#957FFF; --party-soft:#221C40; --party-deep:#CFC5FF;
+  --queer:#FF63B4; --queer-soft:#3A1430; --queer-deep:#FFB8DC;
+  --sel:#F4F2FA; --sel-ink:#0F0E14;
+  --shadow:0 1px 0 rgba(255,255,255,.03),0 10px 24px -10px rgba(0,0,0,.7); color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--party);outline-offset:2px;border-radius:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* bara de sus */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+.appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+.appbar .wrap{display:flex;align-items:center;gap:10px;padding-block:10px}
+.brand{font-family:var(--display);font-weight:800;font-size:clamp(15px,4.6vw,18px);letter-spacing:-.01em;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand i{font-style:normal;color:var(--free);-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
+.ibtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:0 14px;height:40px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+.ibtn svg{width:18px;height:18px}
+.ibtn.round{width:40px;padding:0;justify-content:center;position:relative}
+.badge{min-width:20px;height:20px;border-radius:10px;background:var(--queer);color:#fff;font-size:11.5px;font-weight:700;display:inline-grid;place-items:center;padding:0 5px}
+.badge[hidden]{display:none}
+
+/* ziua */
+.dayhero{padding-block:14px 6px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:end}
+.bignum{font-family:var(--display);font-weight:800;font-size:clamp(76px,24vw,112px);line-height:.8;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.daywords{padding-bottom:6px;min-width:0}
+.eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--bg);border-radius:6px;padding:3px 7px;margin-bottom:6px}
+.dname{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.05;margin:0}
+.dmonth{color:var(--muted);font-size:15px;font-weight:500;margin-top:2px}
+.summary{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 10px;background:var(--surface);border:1px solid var(--line)}
+.pill .d{width:8px;height:8px;border-radius:50%}
+
+/* banda de zile */
+.strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-block:12px 4px}
+.strip::-webkit-scrollbar{display:none}
+.dchip{flex:none;scroll-snap-align:start;width:50px;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:7px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.dchip .w{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dchip .n{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:3px;height:5px}
+.dots i{width:5px;height:5px;border-radius:50%}
+.dchip[aria-current="date"]{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
+.dchip[aria-current="date"] .w{color:inherit;opacity:.75}
+.dchip.today:not([aria-current="date"]) .n{text-decoration:underline;text-decoration-color:var(--free);text-decoration-thickness:3px;text-underline-offset:3px}
+.dchip.past{opacity:.45}
+.tools{display:flex;gap:8px;padding-block:10px 2px;flex-wrap:wrap}
+.tog{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:0 12px;height:34px;font-size:13px;font-weight:700;cursor:pointer}
+.tog .sq{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:11px;line-height:1}
+.tog[aria-pressed="true"]{background:var(--free);color:var(--free-ink);border-color:var(--free)}
+.tog[aria-pressed="true"] .sq{border-color:var(--free-ink);background:var(--free-ink);color:var(--free)}
+
+/* rubrici */
+.rub{margin-top:26px}
+.rubhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.rubhead .mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--acc);color:#fff}
+.rubhead .mark svg{width:17px;height:17px}
+.rubhead h2{font-family:var(--display);font-weight:700;font-size:19px;margin:0;letter-spacing:-.01em}
+.rubhead .cnt{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--acc)}
+.rubhead .rule{flex:1;height:1px;background:var(--line);min-width:12px}
+.sub{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.list{display:flex;flex-direction:column;gap:12px}
+[data-r="Teatru"]{--acc:var(--teatru);--soft:var(--teatru-soft);--deep:var(--teatru-deep)}
+[data-r="Cultural"]{--acc:var(--cultural);--soft:var(--cultural-soft);--deep:var(--cultural-deep)}
+[data-r="Petreceri"]{--acc:var(--party);--soft:var(--party-soft);--deep:var(--party-deep)}
+[data-r="Queer"]{--acc:var(--queer);--soft:var(--queer-soft);--deep:var(--queer-deep)}
+
+/* card-afiș */
+.card{position:relative;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);display:grid;grid-template-columns:92px 1fr;overflow:hidden}
+.poster{position:relative;background:var(--acc);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 10px 11px;min-height:132px}
+.poster svg.art{position:absolute;inset:0;width:100%;height:100%}
+.poster .pt{position:relative;font-family:var(--display);font-weight:800;font-size:22px;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(0,0,0,.12)}
+.poster .pt small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.9;margin-bottom:3px;font-family:var(--body)}
+.poster .pc{position:relative;font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-top:6px;opacity:.92}
+.cbody{padding:13px 14px 12px 14px;min-width:0}
+.when{font-size:12.5px;font-weight:700;color:var(--acc);margin:0 52px 4px 0;letter-spacing:.01em}
+.title{font-family:var(--display);font-weight:700;font-size:16.5px;line-height:1.22;margin:0 46px 0 0;letter-spacing:-.01em;overflow-wrap:anywhere}
+.where{display:flex;gap:5px;align-items:flex-start;color:var(--muted);font-size:13.5px;margin-top:5px}
+.where svg{flex:none;width:14px;height:14px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}
+.tag{font-size:11.5px;font-weight:700;border-radius:7px;padding:3px 8px;background:var(--bg);color:var(--soft-ink)}
+.tag.free{background:var(--free);color:var(--free-ink);transform:rotate(-2.5deg);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.tag.new{background:var(--ink);color:var(--bg)}
+.tag.ok{background:var(--cultural-soft);color:var(--cultural)}
+.tag.warn{background:var(--teatru-soft);color:var(--teatru)}
+.tag.q{background:var(--queer-soft);color:var(--queer)}
+.tag.vern{background:var(--soft);color:var(--acc)}
+.cont{margin:9px 0 0;font-size:13px;color:var(--soft-ink);background:var(--soft);border-radius:10px;padding:7px 10px}
+.cont b{color:var(--acc)}
+.syn{margin:9px 0 0;font-size:14.5px;color:var(--ink)}
+.go{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .15s}
+.go svg{width:18px;height:18px}
+.go[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.go:active{transform:scale(.9)}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--acc);font-weight:700;font-size:13.5px;list-style:none;display:inline-flex;gap:6px;align-items:center;min-height:34px}
+summary::-webkit-details-marker{display:none}
+summary svg{width:14px;height:14px;transition:transform .2s}
+details[open] summary svg{transform:rotate(180deg)}
+.more{font-size:14px;display:flex;flex-direction:column;gap:9px;padding-top:2px}
+.lbl{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:0 14px;height:46px}
+.mail{user-select:all;font-weight:700}
+
+.empty{background:var(--surface);border-radius:20px;padding:26px 20px;text-align:center;margin-top:22px;box-shadow:var(--shadow)}
+.empty h3{font-family:var(--display);font-size:18px;margin:0 0 6px}
+.empty p{color:var(--muted);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--sel);color:var(--sel-ink);border-radius:999px;padding:0 18px;height:44px;font-weight:700;cursor:pointer}
+.notes{margin:32px 0 6px;border:1px dashed var(--line);border-radius:16px;padding:14px 16px;font-size:13.5px;color:var(--muted)}
+.notes h3{font-family:var(--display);color:var(--ink);font-size:14px;margin:0 0 8px}
+.notes ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding-block:20px 40px}
+
+/* foile de jos: calendar + lista mea */
+.scrim{position:fixed;inset:0;background:rgba(10,8,16,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--surface);border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.sheet.on{transform:none}
+.sheet .wrap{padding-block:10px 0}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+.sheethead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.sheethead h2{font-family:var(--display);font-size:20px;margin:0;flex:1}
+.month{margin-top:14px}
+.month h3{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid .wd{font-size:11px;font-weight:700;color:var(--muted);text-align:center;padding-bottom:4px}
+.cday{aspect-ratio:1/1;max-width:100%;border:0;border-radius:12px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;cursor:pointer}
+.cday.has{background:var(--bg)}
+.cday[disabled]{color:var(--line);cursor:default;background:transparent}
+.cday.today{box-shadow:inset 0 0 0 2px var(--free)}
+.cday[aria-current="date"]{background:var(--sel);color:var(--sel-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:8px;height:8px;border-radius:50%}
+.mydate{font-family:var(--display);font-size:14px;font-weight:700;margin:18px 0 8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<header class="appbar">
+  <div class="wrap">
+    <h1 class="brand">Let's go București<i>!</i></h1>
+    <button class="ibtn" id="b-cal" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      Calendar
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" aria-live="polite">
+    <div class="dayhero" id="hero"></div>
+    <nav class="strip" id="strip" aria-label="Zilele din fereastră"></nav>
+    <div class="tools">
+      <button class="tog" id="t-free" aria-pressed="false"><span class="sq" aria-hidden="true">✓</span>Doar gratuite</button>
+      <button class="tog" id="b-my" aria-haspopup="dialog">Lista mea <span class="badge" id="mycount" hidden></span></button>
+    </div>
+  </section>
+  <div class="wrap" id="day"></div>
+  <div class="wrap" id="notes"></div>
+</main>
+<footer class="wrap" id="foot"></footer>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="s-cal" role="dialog" aria-modal="true" aria-labelledby="cal-h" hidden>
+  <div class="wrap">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheethead"><h2 id="cal-h">Alege ziua</h2><button class="ibtn round" data-close aria-label="Închide">✕</button></div>
+    <div id="months"></div>
+    <div class="legend">
+      <span><i style="background:var(--teatru)"></i>Teatru</span><span><i style="background:var(--cultural)"></i>Cultural</span>
+      <span><i style="background:var(--party)"></i>Petreceri</span><span><i style="background:var(--queer)"></i>Queer</span>
+    </div>
+  </div>
+</section>
+<section class="sheet" id="s-my" role="dialog" aria-modal="true" aria-labelledby="my-h" hidden>
+  <div class="wrap">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheethead"><h2 id="my-h">Lista mea</h2><button class="ibtn round" data-close aria-label="Închide">✕</button></div>
+    <div id="mylist"></div>
+  </div>
+</section>
+
+<script>
+const DATA = {"fereastra": {"start": "2026-11-28", "end": "2026-12-13"}, "actualizat": "2026-11-28 19:10", "note_verificare": [], "evenimente": [{"data": "2026-11-29", "ora": "19:00", "rubrica": "Teatru", "eveniment": "Ok, și acum?", "loc": "Teatrul Masca – Sala de cartier (Bd. Uverturii 14)", "pret_lei": 0, "descriere": "Teatru comunitar cu liceeni despre presiunea, frica și prieteniile fragile din liceu, chiar înainte de marile decizii.", "descriere_lunga": "Spectacol comunitar gratuit făcut cu elevi ai Colegiului Tehnic Iuliu Maniu. Personajele trăiesc tensiunea dintre a te conforma și a te descoperi, cu conflicte sincere și momente foarte autentice. Gen: dramă interactivă, teatru social.", "distributie": "Regia: Alina Crăiță · cu elevi ai Colegiului Tehnic Iuliu Maniu", "link_rezervare": "mailto:office@masca.ro?subject=Rezervare%20Ok%2C%20si%20acum%3F%2029%20nov", "locuri": "gratuit, rezervare pe mail (office@masca.ro)", "verificat_locuri": "2026-11-25 (stagereview)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-01", "ora": "19:00", "rubrica": "Teatru", "eveniment": "EMBODY – performance de Mariana Gavriciuc", "loc": "Casa Kerim / Asociația HEARTH (Str. Parfumului 19)", "pret_lei": 0, "descriere": "Performance de dans de 20 de minute despre cum un costum de carnaval Malanca transformă corpul de zi cu zi în altcineva.", "descriere_lunga": "Pornește de la zilele dinaintea Malancăi, când sătenii lasă totul baltă ca să-și facă măștile și costumele. Mișcarea intră în dialog cu urări culese pe teren, rostite de actori ai Teatrului „Luceafărul” din Chișinău. Scurt, intens, perfect înainte de expoziția IMMERSIVE MALANKA din aceeași casă. Gen: dans contemporan, performance.", "distributie": "Concept și coregrafie: Mariana Gavriciuc · Performeri: Eduard Chimac, Mariana Gavriciuc · Sound design: Ștefan Ruxandra", "link_rezervare": "https://www.asociatiahearth.ro/event-details/embody-19-00", "locuri": "rezervare deschisă", "verificat_locuri": "2026-11-28 live", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-08", "ora": "18:30", "rubrica": "Teatru", "eveniment": "Rinocerii – lectură performativă cu Jean-Baptiste Joly", "loc": "Librăria Kyralina", "pret_lei": 0, "descriere": "Lectură scenică din «Rinocerii» lui Ionesco, clasicul absurdului despre un oraș întreg care cedează conformismului.", "descriere_lunga": "Din agenda Institutului Francez: interpretarea textului dramatic se împletește cu expresia scenică, într-un spațiu mic de librărie. Gen: teatru al absurdului, lectură performativă. Intrarea la evenimentele IF în librării e de obicei liberă; confirm la următoarea rulare.", "distributie": "Jean-Baptiste Joly", "link_rezervare": "https://institutfrancais.ro/bucuresti/agenda-institutului-francez-noiembrie-decembrie-2026", "locuri": "intrare liberă probabilă – de confirmat", "verificat_locuri": "2026-11-28 (agenda IF)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-12", "ora": "19:00", "rubrica": "Teatru", "eveniment": "VASILE", "loc": "Casa Kerim / Asociația HEARTH (Str. Parfumului 19)", "pret_lei": 0, "descriere": "Comedie vizuală punk-suprarealistă despre un bunic miner care scria poezii în ascuns, construită din scrisori și jurnale reale.", "descriere_lunga": "Vlad Pânzaru îi scrie bunicului său, miner în Valea Jiului care cânta din lingură și fugea în pădure, iar peste scrisori se suprapun fabulele lui Ion Filimon, bunicul coregrafei Tamara Găgeatu. Teatru documentar cu râs, lacrimi, cântece despre băutură și iubiri fulgerătoare. Rezervare gratuită, cu donație recomandată (75 lei) la fața locului, opțional.", "distributie": "Cu: Vlad Pânzaru, Tamara Găgeatu · Regia: Monica Stoica · Scenografia: Ștefania Pânzaru · Muzica: Vlad Pânzaru", "link_rezervare": "https://www.asociatiahearth.ro/event-details/vasile-19-00-1", "locuri": "rezervare deschisă (donație opțională)", "verificat_locuri": "2026-11-28 live", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-05", "ora": "19:00", "rubrica": "Teatru", "eveniment": "VIRAL – o perifeerie queer", "loc": "Teatrul Masca – Sala Mare", "pret_lei": 60, "descriere": "Banchet-basm urban queer în care «Surorile Sisters» te invită să te joci cu identitatea de gen; dress code obligatoriu: maximalism.", "descriere_lunga": "Proiect de Artă Activă, 16+. Un spațiu protejat care explorează performativitatea genului, binaritățile și fluiditatea, cu sound design semnat de Borusiade. Peste pragul de 50 lei (aprox. 60–66 lei cu comision), l-am pus ca bonus pentru că e exact zona experimentală pe care o cauți. Ultimele bilete.", "distributie": "Regia și scenariul: Bogdan Georgescu · Cu: Voicu Aaniței, Yurii A.D., Mara Bugarin, Mara Căruțașu, David Drugaru, Vladimir Purdel, Dragoș Stoica · Sound: Borusiade", "link_rezervare": "https://www.bilet.ro/eveniment/viral-o-perifeerie-queer-16691-66622", "locuri": "ULTIMELE BILETE", "verificat_locuri": "2026-11-28 live", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": true}, {"data": "2026-12-13", "ora": "19:00", "rubrica": "Teatru", "eveniment": "GeTeA VI", "loc": "Teatrul Masca – Sala Mare", "pret_lei": 66, "descriere": "Spectacol experimental despre jocurile video ca produs de consum: ce cumpărăm de fapt atunci când ne jucăm.", "descriere_lunga": "Teatru experimental despre nevoile sociale și personale pe care le satisfac jocurile video. Pe 12 dec mai era un singur loc, pe 13 dec sunt bilete. Peste prag (66 lei pe mySTAGE), bonus.", "distributie": "Regia: Alex Ianăși", "link_rezervare": "https://www.bilet.ro/eveniment/getea-vi-19567-66984", "locuri": "disponibile (13 dec)", "verificat_locuri": "2026-11-28 live", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-10-31", "ora": "", "rubrica": "Cultural", "eveniment": "Expoziție: Iulian Mereuță. In Exile", "loc": "artwill… / Retros Design Space (Str. Duetului 52-54)", "pret_lei": 0, "descriere": "Desene în tuș din exil ale lui Iulian Mereuță, într-o fostă fabrică din Bucureștii Noi transformată în spațiu de artă.", "descriere_lunga": "Deschisă 31 oct – 11 dec 2026. Spațiul în sine (fabrica refuncționalizată din Bucureștii Noi) e un motiv de vizită pentru partea de arhitectură.", "distributie": "", "link_rezervare": "https://artwill.com/", "locuri": "intrare liberă (de confirmat)", "verificat_locuri": "2026-11-28 (artwill.com)", "verificat_social": "", "nou": "", "pana": "2026-12-11", "program": "program galerie (verifică pe site)", "zile": [], "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-11-12", "ora": "14:00–18:00", "rubrica": "Cultural", "eveniment": "Expoziție: Mont Blanc. De la creastă spre poale", "loc": "Galeria Ivan (Str. Prof. Dr. Dimitrie Grecescu 13, Cotroceni)", "pret_lei": 0, "descriere": "Zece artiști plus arhiva lui Petre Sirin și colecția Muzeului Queer, pornind de la «Albumul de la Bran» și iubirile interzise.", "descriere_lunga": "Curatoriată de Robert Băjenaru, cu Alex Bodea, Elijah Burgher, Hortensia Mi Kafchin, Luca Istodor ș.a. Deschisă 12 nov – 20 dec 2026, miercuri–sâmbătă 14–18.", "distributie": "Curator: Robert Băjenaru", "link_rezervare": "http://ivangallery.com/", "locuri": "intrare liberă", "verificat_locuri": "2026-11-12 (curatorial.ro)", "verificat_social": "", "nou": "", "pana": "2026-12-20", "program": "mie–sâm 14:00–18:00 (altfel cu programare)", "zile": [3, 4, 5, 6], "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": true}, {"data": "2026-11-12", "ora": "16:00–20:00", "rubrica": "Cultural", "eveniment": "Expoziție: Overtime. Running on Empty", "loc": "/SAC @ Malmaison (Calea Plevnei 137)", "pret_lei": 0, "descriere": "Expoziție internațională despre epuizare și rezistență, cu Anri Sala, Anne Imhof, Monica Bonvicini, Dumitru Gorzo și alții.", "descriere_lunga": "Prima din cele trei expoziții „Overtime” curatoriate de Alex Radu. Deschisă 12 nov 2026 – 6 mar 2027, joi–sâmbătă 16–20, intrare liberă.", "distributie": "Curator: Alex Radu", "link_rezervare": "https://www.sac-malmaison.com/", "locuri": "intrare liberă", "verificat_locuri": "2026-11-28", "verificat_social": "", "nou": "", "pana": "2027-03-06", "program": "joi–sâm 16:00–20:00", "zile": [4, 5, 6], "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-11-30", "ora": "17:30", "rubrica": "Cultural", "eveniment": "Malanca de ieri și de azi – dialog", "loc": "Casa Kerim / Asociația HEARTH (Str. Parfumului 19)", "pret_lei": 0, "descriere": "Discuție moderată de Amalia Tănase despre carnavalul de iarnă Malanca; deschide seria și e chiar înainte de vernisaj.", "descriere_lunga": "Bun ca punct de întâlnire cu oamenii din jurul proiectului (artiști din București și Chișinău) înainte de vernisajul de la 19:00. Locuri limitate, rezervare pe site.", "distributie": "", "link_rezervare": "https://www.asociatiahearth.ro/event-details/malanca-de-ieri-si-de-azi", "locuri": "rezervare deschisă", "verificat_locuri": "2026-11-28 live", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-11-30", "ora": "19:00", "rubrica": "Cultural", "eveniment": "Vernisaj IMMERSIVE MALANKA + opening party", "loc": "Casa Kerim / Asociația HEARTH (Str. Parfumului 19)", "pret_lei": 0, "descriere": "Traseu cu 5 instalații new media interactive: tablouri care vorbesc, oglinzi care îți schimbă chipul, măști care joacă hora pe tavan.", "descriere_lunga": "Un sat imaginar din Bucovina în noaptea de Revelion, refăcut cu tehnologie: mireasa din tablou te interoghează prin interfon și decide dacă intri, iar la final codul îți transformă portretul într-un personaj din teatrul popular. Fără rezervare.", "distributie": "Curator: Tony Macpela · Instalații: Tony Macpela, Mara Olaru, Sergiu Ardelean · Set design: Ruxandra Preda", "link_rezervare": "https://www.asociatiahearth.ro/event-details/immersive-malanka", "locuri": "intrare liberă, fără rezervare", "verificat_locuri": "2026-11-28 live", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": true, "expo_de_la": "2026-11-30", "expo_pana": "2026-12-02", "queer": false}, {"data": "2026-12-01", "ora": "", "rubrica": "Cultural", "eveniment": "Expoziție: IMMERSIVE MALANKA", "loc": "Casa Kerim / Asociația HEARTH (Str. Parfumului 19)", "pret_lei": 0, "descriere": "Traseul cu 5 instalații new media interactive rămâne deschis încă două seri după vernisaj.", "descriere_lunga": "Un sat imaginar din Bucovina în noaptea de Revelion, refăcut cu tehnologie: mireasa din tablou te interoghează prin interfon și decide dacă intri, iar la final codul îți transformă portretul într-un personaj din teatrul popular. Fără rezervare.", "distributie": "Curator: Tony Macpela · Instalații: Tony Macpela, Mara Olaru, Sergiu Ardelean · Set design: Ruxandra Preda", "link_rezervare": "https://www.asociatiahearth.ro/event-details/immersive-malanka", "locuri": "intrare liberă, fără rezervare", "verificat_locuri": "2026-11-28 live", "verificat_social": "", "nou": "DA", "pana": "2026-12-02", "program": "marți 1 dec 19:30–22:30 · miercuri 2 dec 17:00–22:00", "zile": [], "vernisaj": false, "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-05", "ora": "11:00", "rubrica": "Cultural", "eveniment": "Acasă în corp – atelier de somatică și dans contemporan", "loc": "CNDB (Bd. Mărășești 80-82)", "pret_lei": 0, "descriere": "Atelier gratuit de mișcare cu Cristina Lilienfeld, pentru oricine vrea să-și simtă corpul altfel, fără experiență de dans.", "descriere_lunga": "Activitate cu mișcare, la Centrul Național al Dansului. Locuri limitate, înscriere necesară.", "distributie": "Cu: Cristina Lilienfeld", "link_rezervare": "https://glentio.com/free/bucharest/acasa-in-corp-somatics-and-contemporary-dance-workshop-with-cristina-lilienfeld-at-cndb", "locuri": "gratuit, cu înscriere", "verificat_locuri": "2026-11-25 (Zile și Nopți)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-05", "ora": "16:00–20:00", "rubrica": "Cultural", "eveniment": "Expoziție: Prelungiri. Terenul înclinat (Overtime. Uneven Playing Field)", "loc": "/SAC @ Berthelot (Str. Gen. Berthelot 5)", "pret_lei": 0, "descriere": "A doua expoziție „Overtime”, la /SAC Berthelot, deschisă după vernisajul din 5 decembrie.", "descriere_lunga": "Deschisă 5 dec 2026 – 6 mar 2027, joi–sâmbătă 16–20, intrare liberă.", "distributie": "Curator: Alex Radu", "link_rezervare": "https://www.sac-malmaison.com/", "locuri": "intrare liberă", "verificat_locuri": "2026-11-28 (sac-malmaison.com)", "verificat_social": "", "nou": "DA", "pana": "2027-03-06", "program": "joi–sâm 16:00–20:00", "zile": [4, 5, 6], "vernisaj": false, "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-05", "ora": "seara (ora se anunță)", "rubrica": "Cultural", "eveniment": "Vernisaj „Prelungiri. Terenul înclinat” (Overtime. Uneven Playing Field)", "loc": "/SAC @ Berthelot (Str. Gen. Berthelot 5)", "pret_lei": 0, "descriere": "A doua expoziție internațională din seria «Overtime» curatoriată de Alex Radu, despre timpul de prelungiri și terenul de joc inegal.", "descriere_lunga": "/SAC e unul dintre cele mai active spații independente de artă contemporană; vernisajele lor adună scena tânără de artiști, curatori și arhitecți. Ora exactă se anunță de obicei cu câteva zile înainte.", "distributie": "Curator: Alex Radu", "link_rezervare": "https://www.sac-malmaison.com/", "locuri": "intrare liberă", "verificat_locuri": "2026-11-28 (sac-malmaison.com)", "verificat_social": "", "nou": "", "pana": "zilnic", "program": "program zilnic, vezi orele pe site", "zile": "", "vernisaj": true, "expo_de_la": "2026-12-05", "expo_pana": "2027-03-06", "queer": false}, {"data": "2026-12-10", "ora": "18:00–22:00", "rubrica": "Cultural", "eveniment": "Doi Joi de decembrie – galerii deschise seara", "loc": "Galerii din tot orașul", "pret_lei": 0, "descriere": "Seara lunară în care galeriile de artă contemporană stau deschise până la 22:00, cu vernisaje și tururi; cea mai bună ocazie de networking.", "descriere_lunga": "Doi Joi are loc în a doua joi a lunii (noiembrie a fost pe 12). Lista galeriilor participante apare pe doijoi.art cu câteva zile înainte; o confirm la rularea zilnică.", "distributie": "", "link_rezervare": "https://doijoi.art/", "locuri": "intrare liberă – data de confirmat", "verificat_locuri": "dedus din ritmul lunar", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": true, "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-11-30", "ora": "20:00", "rubrica": "Petreceri", "eveniment": "Noaptea Strigoilor – petrecere de Sf. Andrei", "loc": "Expirat Halele Carol (Str. C. Istrati 1)", "pret_lei": 0, "descriere": "Petrecere tematică gratuită în noaptea strigoilor, la Expirat, chiar lângă Platforma Wolff.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://glentio.com/free/bucharest/noaptea-strigoilor-party-at-expirat-halele-carol", "locuri": "intrare liberă", "verificat_locuri": "2026-11-25 (Zile și Nopți)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-05", "ora": "18:00", "rubrica": "Petreceri", "eveniment": "Taiga Dream – lansare album „Chimera Paradox”", "loc": "Encore Club (Splaiul Independenței 311)", "pret_lei": 0, "descriere": "Lansare de album cu intrare liberă, rock alternativ, bun ca început de seară înainte de clubbing.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://glentio.com/free/bucharest/taiga-dream-chimera-paradox-album-launch-at-encore-club", "locuri": "intrare liberă", "verificat_locuri": "2026-11-25 (Zile și Nopți)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-06", "ora": "20:00", "rubrica": "Petreceri", "eveniment": "Stranger Than Paradise – seară de film Jim Jarmusch", "loc": "Trei Bețivi (Str. Vasile Lascăr 66)", "pret_lei": 0, "descriere": "Proiecție gratuită a filmului lui Jarmusch într-unul dintre cele mai bune baruri alternative din centru.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://glentio.com/free/bucharest/stranger-than-paradise-jim-jarmusch-film-night-at-trei-betivi", "locuri": "intrare liberă", "verificat_locuri": "2026-11-25 (Zile și Nopți)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-11-28", "ora": "22:00", "rubrica": "Petreceri", "eveniment": "PW Club Season • Detroit In Effect, Maria Antoaneta, Syntelman", "loc": "Platforma Wolff (Halele Carol, Str. Dr. C. Istrati 1)", "pret_lei": 50, "descriere": "Electro/techno de Detroit într-un DJ bar intim de 150 de locuri cu sunet foarte curat.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://www.livetickets.ro/evenimente/platforma-wolff", "locuri": "bilete în vânzare", "verificat_locuri": "2026-11-26 (livetickets)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-11-28", "ora": "23:00", "rubrica": "Petreceri", "eveniment": "GH 28.11 • Cristi Cons & Vlad Caia (SIT), Mera, Xiaolin", "loc": "Club Guesthouse", "pret_lei": 60, "descriere": "Minimal/rominimal cu duo-ul SIT; 45 lei pentru membri GH, 60 lei la intrare.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://www.livetickets.ro/", "locuri": "bilete la intrare", "verificat_locuri": "2026-11-26 (anunț organizator)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-11-28", "ora": "23:00", "rubrica": "Petreceri", "eveniment": "Rage Rave – 1 Year Anniversary", "loc": "Nether Club (Calea Victoriei 48–50)", "pret_lei": 45, "descriere": "Un an de Rage Rave: hard techno, industrial și schranz toată noaptea, pentru cine vrea BPM mare.", "descriere_lunga": "Seria underground Rage Rave își serbează un an cu o noapte de techno rapid și întunecat: hard techno, industrial, rawstyle, schranz, bochka. 23:00–05:00, 18+.", "distributie": "SUKA · JÜLLS b2b Neotroxian · ZĖK b2b Project Morpheus · Iosiph Kruz", "link_rezervare": "https://ra.co/events/2569782", "locuri": "bilete 25–45 lei pe RA", "verificat_locuri": "2026-11-28 (ra.co)", "verificat_social": "", "nou": "DA", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-11-29", "ora": "22:00", "rubrica": "Petreceri", "eveniment": "PW x Playedby 12 Years Anniversary • Andrei Ciubuc, Zya", "loc": "Platforma Wolff (Halele Carol)", "pret_lei": 50, "descriere": "Aniversarea colectivului Playedby, house și minimal într-o duminică seară relaxată.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://ra.co/events/2582759", "locuri": "preț de confirmat (de obicei 40–50 lei)", "verificat_locuri": "2026-11-26 (RA)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-11-30", "ora": "21:30", "rubrica": "Petreceri", "eveniment": "Discotecă feat. Marina Florea [LIVE]", "loc": "Control Club (Str. C. Mille 4)", "pret_lei": 50, "descriere": "Colectivul Discotecă și Marina Florea live, RomPop anii ’80 dansat până dimineață în noaptea de 1 Decembrie.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://eventbook.ro/program/club-control", "locuri": "bilete în vânzare", "verificat_locuri": "2026-11-26 (eventbook)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-04", "ora": "22:00", "rubrica": "Petreceri", "eveniment": "PW x SNRS • Suciu (all night long)", "loc": "Platforma Wolff (Halele Carol)", "pret_lei": 50, "descriere": "Suciu toată noaptea: set lung de minimal/house, exact genul de seară pentru care e făcut Wolff.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://www.livetickets.ro/evenimente/platforma-wolff", "locuri": "bilete în vânzare", "verificat_locuri": "2026-11-26 (livetickets)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-04", "ora": "23:00", "rubrica": "Petreceri", "eveniment": "ctrl x Permanent Vacation: Benjamin Fröhlich, Vio PRG, Walentin Pauer, Cliza & Nek", "loc": "Control Club (Str. C. Mille 4)", "pret_lei": 40, "descriere": "20 de ani de Permanent Vacation: disco, balearic, cosmic și house cu co-fondatorul labelului din München.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://eventbook.ro/program/club-control", "locuri": "presale 40 lei", "verificat_locuri": "2026-11-26 (eventbook)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-04", "ora": "23:00", "rubrica": "Petreceri", "eveniment": "Secret Location Rave VIII", "loc": "Locație secretă (anunțată deținătorilor de bilet)", "pret_lei": 50, "descriere": "Rave techno într-o locație secretă, fără telefoane, line-up anunțat cu 24h înainte.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://euphorictickets.ro/cities/bucharest", "locuri": "bilete de la 49,99 lei", "verificat_locuri": "2026-11-21 (euphorictickets)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-05", "ora": "22:00", "rubrica": "Petreceri", "eveniment": "Black Rhino Residency #31: Izco & Camille Munn, Irina Mele, shiv", "loc": "Control Club (Str. C. Mille 4)", "pret_lei": 50, "descriere": "Black Rhino Radio aduce Brighter Days Family: house cald și break-uri pentru o noapte rece de decembrie.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://eventbook.ro/music/bilete-black-rhino-residency-izco-and-camille-munn", "locuri": "presale 50 lei", "verificat_locuri": "2026-11-26 (eventbook)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-05", "ora": "22:00", "rubrica": "Petreceri", "eveniment": "PW Residency • Carl H, Mianda, Obre", "loc": "Platforma Wolff (Halele Carol)", "pret_lei": 50, "descriere": "Rezidența lunară de la Wolff cu Carl H și Mianda, deep și groovy.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://ra.co/events/2583741", "locuri": "preț de confirmat (de obicei 50 lei)", "verificat_locuri": "2026-11-26 (RA)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-09", "ora": "19:00", "rubrica": "Petreceri", "eveniment": "Stray Lights Showcase: Zammorian & Jahmolxes", "loc": "Control Club (Str. C. Mille 4)", "pret_lei": 30, "descriere": "Două proiecte bucureștene de post-rock, progresiv și psihedelic, într-o miercuri seară alternativă.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://eventbook.ro/hall/club-control", "locuri": "presale 30 lei", "verificat_locuri": "2026-11-26 (eventbook)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-12-11", "ora": "22:00", "rubrica": "Petreceri", "eveniment": "PW x FUEL • Gojnea76, ISAbella", "loc": "Platforma Wolff (Halele Carol)", "pret_lei": 50, "descriere": "Seria FUEL cu Gojnea76 și ISAbella, electro și techno cu groove.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://ra.co/events/2589168", "locuri": "preț de confirmat (de obicei 50 lei)", "verificat_locuri": "2026-11-26 (RA)", "verificat_social": "", "nou": "", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-11-29", "ora": "16:00", "rubrica": "Queer", "eveniment": "Bi2Be: seară de jocuri de societate (comunitate bi+)", "loc": "Sediul MozaiQ / Q Center", "pret_lei": 0, "descriere": "Joc, gustări și comunitate bisexuală organizate de Bi2Be la MozaiQ; adu-ți jocul preferat și o gustare de împărțit. Preț nemenționat în postare (cel mai probabil gratuit).", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://www.instagram.com/bi.2.be/", "locuri": "înscriere necesară (link în bio)", "verificat_locuri": "2026-11-28", "verificat_social": "✓✓ 2026-11-28", "nou": "DA", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": true}, {"data": "2026-11-28", "ora": "20:00", "rubrica": "Queer", "eveniment": "Teenage Sex and Death at Camp Miasma – film la Apollo111", "loc": "Apollo111 Cinema (Palatul Universul, Ion Brezoianu 23–25)", "pret_lei": 35, "descriere": "Comedie-horror queer: o regizoare queer vrea să reînvie o franciză slasher și dă de vechea ei vedetă, retrasă de decenii.", "descriere_lunga": "Proiecție la cinematograful independent Apollo111, în subsolul Palatului Universul. Kris Williams e angajată să reboot-eze franciza Camp Miasma și pleacă pe urmele actriței principale, Bill Presley, care trăiește izolată de zeci de ani. Barul Apollo rămâne deschis după film. 18+.", "distributie": "", "link_rezervare": "https://apollo111.eventbook.ro/film/bilete-teenage-sex-and-death-at-camp-miasma", "locuri": "bilete disponibile (35 lei, 20 lei redus)", "verificat_locuri": "2026-11-28 (eventbook)", "verificat_social": "", "nou": "DA", "pana": "", "program": "", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": false}, {"data": "2026-11-28", "ora": "program zilnic", "rubrica": "Queer", "eveniment": "Club Kid (film, Un Certain Regard Cannes 2026, nominalizat Queer Palm)", "loc": "Cinema Elvire Popesco / Apollo111 Cinema", "pret_lei": 27, "descriere": "Comedie dramatică despre un organizator de petreceri queer din New York care descoperă că are un fiu de 10 ani; regia Jordan Firstman, distribuită de CAY Films. 16 lei redus la Elvire Popesco.", "descriere_lunga": "", "distributie": "", "link_rezervare": "https://eventbook.ro/film/bilete-club-kid", "locuri": "disponibile", "verificat_locuri": "2026-11-28", "verificat_social": "✓✓ 2026-11-28", "nou": "DA", "pana": "zilnic", "program": "program zilnic, vezi orele pe site", "zile": "", "vernisaj": "", "expo_de_la": "", "expo_pana": "", "queer": true}]};
+const ORDER = ["Teatru","Cultural","Petreceri","Queer"];
+const RNAME = {Teatru:"Teatru",Cultural:"Cultural",Petreceri:"Petreceri & agrement",Queer:"Queer"};
+const RSHORT = {Teatru:"teatru",Cultural:"cultură",Petreceri:"party",Queer:"queer"};
+const RVAR = {Teatru:"--teatru",Cultural:"--cultural",Petreceri:"--party",Queer:"--queer"};
+const ICON = {
+  Teatru:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v3c0 6-3.6 11-8 13C7.6 18 4 13 4 7V4Zm4.5 6.5a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Zm7 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6ZM8.6 13.2c.8 1.5 2 2.3 3.4 2.3s2.6-.8 3.4-2.3H8.6Z"/></svg>',
+  Cultural:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 15l4.5-4 4 3.5L16 11l4 4"/></svg>',
+  Petreceri:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/></svg>',
+  Queer:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>'
+};
+const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+const ZILE = ["duminică","luni","marți","miercuri","joi","vineri","sâmbătă"];
+const ZSCURT = ["dum","lun","mar","mie","joi","vin","sâm"];
+const LUNI = ["ian","feb","mar","apr","mai","iun","iul","aug","sep","oct","nov","dec"];
+const LUNIL = ["ianuarie","februarie","martie","aprilie","mai","iunie","iulie","august","septembrie","octombrie","noiembrie","decembrie"];
+
+/* ---------- utilitare ---------- */
+const esc = s => String(s??"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P = s => { const [y,m,d] = s.split("-").map(Number); return new Date(Date.UTC(y,m-1,d)); };
+const iso = d => d.toISOString().slice(0,10);
+const add = (s,n) => { const d = P(s); d.setUTCDate(d.getUTCDate()+n); return iso(d); };
+const isISO = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s||""));
+const fmt = (s,yr) => { if(!isISO(s)) return String(s||""); const d=P(s); return d.getUTCDate()+" "+LUNI[d.getUTCMonth()]+(yr&&d.getUTCFullYear()!==2026?" "+d.getUTCFullYear():""); };
+const start = e => { const m = String(e.ora||"").match(/\d{1,2}:\d{2}/); return m ? m[0].padStart(5,"0") : ""; };
+const key = e => e.data+"|"+e.eveniment;
+const today = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Bucharest"}).format(new Date());
+const W0 = DATA.fereastra.start, W1 = DATA.fereastra.end;
+const hash = s => { let h=2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h,16777619); } return h>>>0; };
+
+let merg = {}, st = {free:false};
+try { merg = JSON.parse(localStorage.getItem("lgb-merg")||"{}"); } catch(e) {}
+try { st.free = JSON.parse(localStorage.getItem("lgb-free")||"false"); } catch(e) {}
+const save = () => { try { localStorage.setItem("lgb-merg",JSON.stringify(merg)); localStorage.setItem("lgb-free",JSON.stringify(st.free)); } catch(e) {} };
+
+const ALL = DATA.evenimente;
+const isRun = e => !!e.pana;                       // expoziție sau film care rulează
+const openOn = (e,day) => {
+  if (!isRun(e)) return e.data===day;
+  const s = isISO(e.data)?e.data:W0, f = isISO(e.pana)?e.pana:"9999-12-31";
+  if (day < s || day > f) return false;
+  if (Array.isArray(e.zile) && e.zile.length) return e.zile.includes(P(day).getUTCDay());
+  return true;
+};
+const pass = e => !st.free || Number(e.pret_lei)===0;
+const inRub = (e,r) => e.rubrica===r || (r==="Queer" && e.queer && e.rubrica!=="Queer");
+
+/* ---------- afișul generativ, câte un motiv pe rubrică ---------- */
+function art(e){
+  const h = hash(e.eveniment), r = n => ((h>>>n)&255)/255;
+  const c1 = "rgba(255,255,255,.22)", c2 = "rgba(0,0,0,.16)";
+  let g = "";
+  if (e.rubrica==="Teatru") {                // cortină + arcade
+    const k = 3 + Math.floor(r(2)*3);
+    for (let i=0;i<k;i++){ const x = i*(92/k); g += `<path d="M${x} 0 Q${x+46/k} ${40+r(i)*30} ${x+92/k} 0" fill="none" stroke="${c1}" stroke-width="2"/>`; }
+    g += `<circle cx="${20+r(6)*50}" cy="${70+r(8)*30}" r="${26+r(10)*16}" fill="${c2}"/>`;
+    g += `<path d="M0 0h92v10H0z" fill="${c2}"/>`;
+  } else if (e.rubrica==="Cultural") {       // grilă de galerie + rame
+    for (let i=1;i<4;i++) g += `<path d="M${i*23} 0V200M0 ${i*33}H92" stroke="${c1}" stroke-width="1"/>`;
+    g += `<rect x="${8+r(3)*30}" y="${10+r(5)*30}" width="${30+r(7)*22}" height="${40+r(9)*26}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>`;
+    g += `<circle cx="${60+r(11)*20}" cy="${20+r(13)*20}" r="9" fill="${c2}"/>`;
+  } else if (e.rubrica==="Petreceri") {      // vinil + unde
+    const cx = 30+r(4)*40, cy = 30+r(6)*40;
+    for (let i=0;i<6;i++) g += `<circle cx="${cx}" cy="${cy}" r="${10+i*12}" fill="none" stroke="${i%2?c1:c2}" stroke-width="${i%2?2:5}"/>`;
+    g += `<circle cx="${cx}" cy="${cy}" r="5" fill="rgba(255,255,255,.6)"/>`;
+  } else {                                   // queer: dungi diagonale în curcubeu
+    const cols = ["#FF5A5F","#FFB238","#FFE14D","#3DDC97","#3AA0FF","#9B6BFF"];
+    const off = Math.floor(r(3)*6);
+    for (let i=0;i<9;i++) g += `<path d="M${-60+i*22} 220 L${40+i*22} -20" stroke="${cols[(i+off)%6]}" stroke-width="9" opacity=".55"/>`;
+  }
+  return `<svg class="art" viewBox="0 0 92 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
+}
+
+/* ---------- card ---------- */
+function card(e, day){
+  const k = key(e), on = !!merg[k], p = Number(e.pret_lei)||0, run = isRun(e), t = start(e);
+  const film = e.pana==="zilnic";
+  let pt, when;
+  if (run) {
+    pt = film ? `<small>în cinema</small>zilnic` : `<small>până pe</small>${esc(fmt(e.pana))}`;
+    when = film ? "Rulează acum · " + esc(e.program||"") :
+      `Expoziție · ${esc(fmt(e.data,1))} – ${esc(fmt(e.pana,1))}` + (e.program?` · ${esc(e.program)}`:"");
+  } else {
+    const d = P(e.data);
+    pt = t ? `<small>${ZSCURT[d.getUTCDay()]} ${d.getUTCDate()}</small>${t}` : `<small>${ZSCURT[d.getUTCDay()]} ${d.getUTCDate()}</small>seara`;
+    when = `${ZILE[d.getUTCDay()][0].toUpperCase()+ZILE[d.getUTCDay()].slice(1)}, ${fmt(e.data)} · ` + (t ? `începe la ${t}` : esc(e.ora||"ora se anunță"));
+  }
+  const tags = [];
+  if (e.vernisaj) tags.push('<span class="tag vern">VERNISAJ</span>');
+  tags.push(p===0 ? '<span class="tag free">GRATUIT</span>' : `<span class="tag">${p} lei</span>`);
+  if (e.nou==="DA") tags.push('<span class="tag new">NOU</span>');
+  if (e.verificat_social) tags.push('<span class="tag ok">✓✓ verificat</span>');
+  if (/ultimel/i.test(e.locuri)) tags.push('<span class="tag warn">ultimele bilete</span>');
+  if (p>50 && e.rubrica==="Teatru") tags.push('<span class="tag">bonus peste 50 lei</span>');
+  if (e.queer && e.rubrica!=="Queer") tags.push('<span class="tag q">queer</span>');
+  const cont = (e.vernisaj && e.expo_de_la) ?
+    `<p class="cont">Vernisajul e doar în seara asta. <b>Expoziția rămâne deschisă ${esc(fmt(e.expo_de_la,1))} – ${esc(fmt(e.expo_pana,1))}.</b></p>` : "";
+  const link = String(e.link_rezervare||"");
+  let cta = "";
+  if (link.startsWith("mailto:")) cta = `<div><span class="lbl">Rezervare pe e-mail</span><span class="mail">${esc(link.slice(7).split("?")[0])}</span></div>`;
+  else if (link) cta = `<a class="cta" href="${esc(link)}" target="_blank" rel="noopener">${run||p===0?"Detalii":"Rezervă"} →</a>`;
+  const more = [
+    e.descriere_lunga && `<div>${esc(e.descriere_lunga)}</div>`,
+    e.distributie && `<div><span class="lbl">Distribuție / line-up</span>${esc(e.distributie)}</div>`,
+    e.locuri && `<div><span class="lbl">Locuri</span>${esc(e.locuri)}${e.verificat_locuri?` · verificat ${esc(e.verificat_locuri)}`:""}</div>`,
+    e.verificat_social && `<div><span class="lbl">Social media</span>${esc(e.verificat_social)}</div>`,
+    cta
+  ].filter(Boolean).join("");
+  return `<article class="card" data-r="${esc(e.rubrica)}">
+    <div class="poster">${art(e)}<span class="pt">${pt}</span><span class="pc">${RSHORT[e.rubrica]||""}</span></div>
+    <div class="cbody">
+      <p class="when">${when}</p>
+      <h3 class="title">${esc(e.eveniment)}</h3>
+      <div class="where">${PIN}<span>${esc(e.loc)}</span></div>
+      <div class="tags">${tags.join("")}</div>
+      ${cont}
+      ${e.descriere?`<p class="syn">${esc(e.descriere)}</p>`:""}
+      ${more?`<details><summary>Mai multe ${CHEV}</summary><div class="more">${more}</div></details>`:""}
+    </div>
+    <button class="go" data-k="${esc(k)}" aria-pressed="${on}" aria-label="Merg la ${esc(e.eveniment)}">${on?CHECK:PLUS}</button>
+  </article>`;
+}
+
+/* ---------- ziua selectată ---------- */
+let sel = (today>=W0 && today<=W1) ? today : W0;
+try { const h = location.hash.slice(1); if (/^z\d{8}$/.test(h)) { const s = h.slice(1,5)+"-"+h.slice(5,7)+"-"+h.slice(7); if (s>=W0 && s<=W1) sel = s; } } catch(e) {}
+
+function dayEvents(day){
+  const dated = ALL.filter(e => !isRun(e) && e.data===day && pass(e));
+  const runs = ALL.filter(e => isRun(e) && openOn(e,day) && pass(e));
+  return {dated, runs};
+}
+function rubsOn(day){
+  const {dated, runs} = dayEvents(day), s = new Set();
+  [...dated, ...runs].forEach(e => { s.add(e.rubrica); if (e.queer) s.add("Queer"); });
+  return ORDER.filter(r => s.has(r));
+}
+const byTime = (a,b) => (start(a)||"99").localeCompare(start(b)||"99") || (Number(a.pret_lei)-Number(b.pret_lei));
+
+function renderHero(){
+  const d = P(sel), {dated, runs} = dayEvents(sel);
+  const diff = Math.round((P(sel)-P(today))/864e5);
+  const label = diff===0 ? "Azi" : diff===1 ? "Mâine" : diff<0 ? "A trecut" : `peste ${diff} zile`;
+  const free = [...dated,...runs].filter(e => Number(e.pret_lei)===0).length;
+  const counts = ORDER.map(r => [r, dated.filter(e=>inRub(e,r)).length + runs.filter(e=>inRub(e,r)).length]).filter(x=>x[1]);
+  document.getElementById("hero").innerHTML = `
+    <div class="bignum">${d.getUTCDate()}</div>
+    <div class="daywords"><span class="eyebrow">${esc(label)}</span>
+      <p class="dname">${ZILE[d.getUTCDay()]}</p><div class="dmonth">${LUNIL[d.getUTCMonth()]} ${d.getUTCFullYear()}</div></div>
+    <div class="summary">
+      <span class="pill">${dated.length} ${dated.length===1?"eveniment":"evenimente"}${runs.length?` + ${runs.length} deschise toată ziua`:""}</span>
+      ${free?`<span class="pill"><span class="d" style="background:var(--free)"></span>${free} gratuite</span>`:""}
+      ${counts.map(([r,n])=>`<span class="pill"><span class="d" style="background:var(${RVAR[r]})"></span>${n} ${RSHORT[r]}</span>`).join("")}
+    </div>`;
+}
+function renderStrip(){
+  let html = "", d = W0;
+  while (d <= W1) {
+    const D = P(d), rs = rubsOn(d);
+    html += `<button class="dchip${d===today?" today":""}${d<today?" past":""}" data-d="${d}" ${d===sel?'aria-current="date"':""} aria-label="${ZILE[D.getUTCDay()]} ${fmt(d)}">
+      <span class="w">${d===today?"azi":ZSCURT[D.getUTCDay()]}</span><span class="n">${D.getUTCDate()}</span>
+      <span class="dots">${rs.map(r=>`<i style="background:var(${RVAR[r]})"></i>`).join("")}</span></button>`;
+    d = add(d,1);
+  }
+  const s = document.getElementById("strip"); s.innerHTML = html;
+  const cur = s.querySelector('[aria-current="date"]'); if (cur) cur.scrollIntoView({inline:"center",block:"nearest"});
+}
+function renderDay(){
+  const {dated, runs} = dayEvents(sel);
+  let html = "";
+  for (const r of ORDER) {
+    const a = dated.filter(e => inRub(e,r)).sort(byTime);
+    const b = runs.filter(e => inRub(e,r));
+    if (!a.length && !b.length) continue;
+    html += `<section class="rub" data-r="${r}"><div class="rubhead"><span class="mark">${ICON[r]}</span><h2>${RNAME[r]}</h2><span class="rule"></span><span class="cnt">${a.length+b.length}</span></div>`;
+    if (a.length) html += `<div class="list">${a.map(e=>card(e,sel)).join("")}</div>`;
+    if (b.length) html += `<p class="sub">${b.every(e=>e.pana==="zilnic")?"Rulează acum":"Expoziții deschise în ziua asta"}</p><div class="list">${b.map(e=>card(e,sel)).join("")}</div>`;
+    html += `</section>`;
+  }
+  if (!html) {
+    let nxt = add(sel,1); while (nxt<=W1 && !dayEvents(nxt).dated.length) nxt = add(nxt,1);
+    html = `<div class="empty"><h3>Zi liberă</h3><p>${st.free?"Nimic gratuit în ziua asta.":"N-am găsit nimic pe gustul tău în ziua asta."}</p>
+      ${nxt<=W1?`<button class="btn" data-d="${nxt}">Următoarea zi cu evenimente: ${ZSCURT[P(nxt).getUTCDay()]} ${fmt(nxt)} →</button>`:""}</div>`;
+  }
+  document.getElementById("day").innerHTML = html;
+}
+function renderMyCount(){
+  const n = ALL.filter(e => merg[key(e)]).length, b = document.getElementById("mycount");
+  b.hidden = !n; b.textContent = n;
+}
+function render(){
+  document.getElementById("t-free").setAttribute("aria-pressed", st.free);
+  renderHero(); renderStrip(); renderDay(); renderMyCount();
+}
+function go(d){ sel = d; try { history.replaceState(null,"","#z"+d.replace(/-/g,"")); } catch(e) {} render(); window.scrollTo({top:0,behavior:"smooth"}); }
+
+/* ---------- calendar ---------- */
+function renderCal(){
+  let html = "";
+  const m0 = P(W0), m1 = P(W1);
+  for (let y=m0.getUTCFullYear(), m=m0.getUTCMonth(); y<m1.getUTCFullYear() || (y===m1.getUTCFullYear() && m<=m1.getUTCMonth()); m===11?(m=0,y++):m++) {
+    const first = new Date(Date.UTC(y,m,1)), days = new Date(Date.UTC(y,m+1,0)).getUTCDate();
+    const lead = (first.getUTCDay()+6)%7;
+    let cells = ["L","M","M","J","V","S","D"].map(w=>`<span class="wd">${w}</span>`).join("") + "<span></span>".repeat(lead);
+    for (let i=1;i<=days;i++){
+      const d = iso(new Date(Date.UTC(y,m,i))), inW = d>=W0 && d<=W1, rs = inW ? rubsOn(d) : [];
+      cells += `<button class="cday${rs.length?" has":""}${d===today?" today":""}" data-d="${d}" ${inW?"":"disabled"} ${d===sel?'aria-current="date"':""} aria-label="${i} ${LUNIL[m]}">${i}<span class="dots">${rs.map(r=>`<i style="background:var(${RVAR[r]})"></i>`).join("")}</span></button>`;
+    }
+    html += `<div class="month"><h3>${LUNIL[m]} ${y}</h3><div class="grid">${cells}</div></div>`;
+  }
+  document.getElementById("months").innerHTML = html;
+}
+function renderMy(){
+  const mine = ALL.filter(e => merg[key(e)]).sort((a,b)=>(a.data+start(a)).localeCompare(b.data+start(b)));
+  if (!mine.length) { document.getElementById("mylist").innerHTML = `<p style="color:var(--muted)">Încă nimic bifat. Apasă + pe un eveniment și apare aici, ordonat pe zile.</p>`; return; }
+  let html = "", last = "";
+  for (const e of mine) {
+    const dd = isRun(e) ? "Expoziții și filme" : `${ZILE[P(e.data).getUTCDay()]}, ${fmt(e.data)}`;
+    if (dd!==last) { html += `<p class="mydate">${dd}</p>`; last = dd; }
+    html += `<div class="list" style="margin-bottom:12px">${card(e)}</div>`;
+  }
+  document.getElementById("mylist").innerHTML = html;
+}
+let openSheet = null;
+function show(id){ const s = document.getElementById(id); s.hidden = false; requestAnimationFrame(()=>{ s.classList.add("on"); document.getElementById("scrim").classList.add("on"); }); openSheet = s; s.querySelector("[data-close]").focus(); }
+function hide(){ if (!openSheet) return; const s = openSheet; s.classList.remove("on"); document.getElementById("scrim").classList.remove("on"); setTimeout(()=>{ s.hidden = true; },280); openSheet = null; }
+
+/* ---------- evenimente ---------- */
+document.getElementById("b-cal").onclick = () => { renderCal(); show("s-cal"); };
+document.getElementById("b-my").onclick = () => { renderMy(); show("s-my"); };
+document.getElementById("scrim").onclick = hide;
+document.addEventListener("keydown", e => { if (e.key==="Escape") hide(); });
+document.getElementById("t-free").onclick = () => { st.free = !st.free; save(); render(); };
+document.addEventListener("click", ev => {
+  const c = ev.target.closest("[data-close]"); if (c) { hide(); return; }
+  const g = ev.target.closest(".go");
+  if (g) { const k = g.dataset.k; if (merg[k]) delete merg[k]; else merg[k]=1; save();
+    document.querySelectorAll(`.go[data-k="${CSS.escape(k)}"]`).forEach(b=>{ b.setAttribute("aria-pressed",!!merg[k]); b.innerHTML = merg[k]?CHECK:PLUS; });
+    renderMyCount(); if (openSheet && openSheet.id==="s-my") renderMy(); return; }
+  const d = ev.target.closest("[data-d]");
+  if (d && !d.disabled) { hide(); go(d.dataset.d); }
+});
+
+/* ---------- note + subsol ---------- */
+if (DATA.note_verificare?.length) document.getElementById("notes").innerHTML =
+  `<aside class="notes"><h3>De știut de la ultima verificare</h3><ul>${DATA.note_verificare.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></aside>`;
+(()=>{ const u = String(DATA.actualizat||""); document.getElementById("foot").textContent =
+  `Fereastra ${fmt(W0)} – ${fmt(W1)} · actualizat ${fmt(u.slice(0,10))}, ${u.slice(11)} · se reîmprospătează în fiecare dimineață. Bifele rămân salvate pe telefonul ăsta.`; })();
+render();
+</script>
+
+<style>
+.pwa{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:28px 0 0}
+.pwa button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+.pwa button svg{width:18px;height:18px}
+.pwa button[hidden]{display:none}
+.ioshint{max-width:420px;margin:12px auto 0;font-size:13px;color:var(--muted);text-align:center}
+.ioshint[hidden]{display:none}
+.offline{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--sel);color:var(--sel-ink);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;z-index:60}
+.offline[hidden]{display:none}
+</style>
+<div class="offline" id="offline" hidden>Ești offline · vezi ultima versiune salvată</div>
+<script>
+(()=>{
+  const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13"/></svg>';
+  const INST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9 11.5l3 3 3-3"/></svg>';
+  const box = document.createElement("div"); box.className = "wrap";
+  box.innerHTML = `<div class="pwa"><button id="p-share" type="button">${SHARE}Trimite unui prieten</button><button id="p-inst" type="button" hidden>${INST}Instalează aplicația</button></div><p class="ioshint" id="p-ios" hidden>Pe iPhone: apasă <b>Partajează</b> în Safari, apoi <b>Adaugă pe ecranul principal</b>.</p>`;
+  const foot = document.getElementById("foot"); foot.parentNode.insertBefore(box, foot);
+  const url = location.origin + location.pathname;
+  document.getElementById("p-share").onclick = async () => {
+    const data = {title:"Let's go București!", text:"Ce merită văzut în București în următoarele două săptămâni:", url};
+    try { if (navigator.share) { await navigator.share(data); return; } } catch(e) { if (e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); const b = document.getElementById("p-share"); const t = b.innerHTML; b.textContent = "Link copiat ✓"; setTimeout(()=>b.innerHTML = t, 1800); } catch(e) { prompt("Copiază linkul:", url); }
+  };
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  let deferred = null;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; if (!standalone) document.getElementById("p-inst").hidden = false; });
+  document.getElementById("p-inst").onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; document.getElementById("p-inst").hidden = true; };
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone;
+  if (ios) document.getElementById("p-ios").hidden = false;
+  const off = document.getElementById("offline"); const upd = () => off.hidden = navigator.onLine;
+  addEventListener("online", upd); addEventListener("offline", upd); upd();
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+})();
+</script>
+</body>
+</html>
