@@ -505,8 +505,6 @@ function renderHero(){
       <p class="dname">${cap(T.zile[d.getUTCDay()])}</p><div class="dmonth">${T.lunil[d.getUTCMonth()]} ${d.getUTCFullYear()}</div></div>
     <div class="summary">
       <span class="pill">${T.ev(dated.length)}${runs.length?T.open(runs.length):""}</span>
-      ${free?`<span class="pill"><span class="d" style="background:var(--grad-free)"></span>${T.frees(free)}</span>`:""}
-      ${counts.map(([r,n])=>`<span class="pill"><span class="d" style="background:var(${RGRAD[r]})"></span>${n} ${T.rshort[r]}</span>`).join("")}
     </div>`;
 }
 function renderStrip(){
