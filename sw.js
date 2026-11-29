@@ -1,6 +1,6 @@
-/* Let's go București! – service worker. Versiune: 20261129120633
+/* Let's go București! – service worker. Versiune: 20261129122022
    Paginile se iau întâi de pe rețea (ca să vezi mereu evenimentele de azi) și cad pe copia salvată când ești offline. */
-const CACHE = "lgb-20261129120633";
+const CACHE = "lgb-20261129122022";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
