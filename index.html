@@ -251,7 +251,7 @@ footer{color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:
 /* panourile de jos: calendar + lista mea */
 .scrim{position:fixed;inset:0;background:var(--scrim);z-index:40;opacity:0;pointer-events:none;transition:opacity var(--dur-panou) var(--ease)}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:color-mix(in srgb,var(--surface-solid) 96%,transparent);border-top:1px solid var(--line-strong);border-radius:var(--r-sheet) var(--r-sheet) 0 0;max-height:88vh;overflow:auto;transform:translate3d(0,105%,0);transition:transform var(--dur-panou) var(--ease);padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -20px 60px -20px rgba(0,0,0,.55);overscroll-behavior:contain}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--surface-solid);border-top:1px solid var(--line-strong);border-radius:var(--r-sheet) var(--r-sheet) 0 0;max-height:88vh;overflow:auto;transform:translate3d(0,105%,0);transition:transform var(--dur-panou) var(--ease);padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -20px 60px -20px rgba(0,0,0,.55);overscroll-behavior:contain}
 .sheet.on{transform:translate3d(0,var(--dy,0px),0)}
 .sheet.drag{transition:none}
 .sheet .wrap{padding-block:10px 0}
